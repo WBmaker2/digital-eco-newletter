@@ -1,5 +1,7 @@
 # Firebase 학급 게시판 구현 계획
 
+> **사용 종료:** 2026-08-21부터 앱은 기사를 각 브라우저의 `localStorage`에만 저장합니다. 아래 내용은 예전 계획의 기록이며 따라 하지 마세요. 현재 `firestore.rules`는 예전 게시판의 읽기와 쓰기를 모두 막습니다. 공유 게시판을 다시 만들려면 읽기 권한부터 새로 설계해야 합니다.
+
 ## 목표
 
 실제 교실에서 여러 학생이 각자 기기로 작성한 환경 뉴스가 같은 학급 게시판에 모이도록, 현재 브라우저 `localStorage` 저장 방식을 Firebase Firestore 기반 공유 저장소로 확장한다.
@@ -72,9 +74,9 @@
 4. 운영 전 Security Rules 적용
 5. `index.html`의 `window.ECO_NEWS_FIREBASE_CONFIG`에 설정값 입력
 
-## 적용 Rules 요약
+## 적용 Rules 요약 (사용 종료)
 
-현재 `firestore.rules`는 게시글 생성 시 필드와 글자 수를 검사하고, 읽기는 수업 게시판 공유를 위해 허용한다. 삭제는 Firebase Auth로 로그인한 교사 UID만 허용한다.
+당시 `firestore.rules`는 게시글 생성 시 필드와 글자 수를 검사하고, 읽기는 수업 게시판 공유를 위해 허용했다. 삭제는 Firebase Auth로 로그인한 교사 UID만 허용했다.
 
 ```js
 rules_version = '2';
